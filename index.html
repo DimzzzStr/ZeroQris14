@@ -954,45 +954,64 @@ function lookupFullLocation(r){
 }
 </script>
 
-<script>
-(async function () {
-  const count = document.getElementById("uniqueVisitorCount");
-  const status = document.getElementById("uniqueVisitorStatus");
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getDatabase, ref, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-  if (!count || !status) return;
+const firebaseConfig = {
+  apiKey: "AIzaSyDePCmwLn6rf4Sr20ASpYR9EShtfkISlW8",
+  authDomain: "total-pengunjung-69cf6.firebaseapp.com",
+  databaseURL: "https://total-pengunjung-69cf6-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "total-pengunjung-69cf6",
+  storageBucket: "total-pengunjung-69cf6.firebasestorage.app",
+  messagingSenderId: "12713667611",
+  appId: "1:12713667611:web:55c800a79955e4620a9cbe",
+  measurementId: "G-NZJYMR2NX4"
+};
 
-  const KEY = "zq14_browser_visitor_id";
-  let visitorId = localStorage.getItem(KEY);
+const countElement = document.getElementById("uniqueVisitorCount");
+const statusElement = document.getElementById("uniqueVisitorStatus");
+const acceptButton = document.getElementById("warningAccept");
 
-  if (!visitorId) {
-    visitorId = crypto.randomUUID();
-    localStorage.setItem(KEY, visitorId);
-  }
+if (countElement && statusElement && acceptButton) {
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+  const visitorsRef = ref(database, "visitorIds");
+  const visitorStorageKey = "zq14_browser_visitor_id";
 
-  try {
-    // Ganti dengan endpoint API counter yang benar-benar aktif.
-    const response = await fetch("GANTI_DENGAN_API_COUNTER", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ visitorId: visitorId })
-    });
+  // Hitung setelah pengunjung menyetujui peringatan awal.
+  acceptButton.addEventListener("click", async () => {
+    statusElement.textContent = "Menghubungkan ke Firebase...";
 
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    try {
+      let visitorId = localStorage.getItem(visitorStorageKey);
+      if (!visitorId) {
+        visitorId = (crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "zq14-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+        localStorage.setItem(visitorStorageKey, visitorId);
+      }
 
-    const data = await response.json();
-    const total = Number(data.total);
+      // Satu ID browser hanya dapat dibuat sekali di database.
+      await runTransaction(ref(database, "visitorIds/" + visitorId), currentValue => {
+        return currentValue === null ? true : undefined;
+      });
 
-    if (!Number.isFinite(total)) throw new Error("Format total tidak valid");
+      statusElement.textContent = "Statistik Firebase aktif · realtime";
+      onValue(visitorsRef, snapshot => {
+        countElement.textContent = snapshot.numChildren().toLocaleString("id-ID");
+      }, error => {
+        console.error("Firebase visitor counter read:", error);
+        countElement.textContent = "—";
+        statusElement.textContent = "Tidak dapat membaca database. Periksa Rules.";
+      });
+    } catch (error) {
+      console.error("Firebase visitor counter:", error);
+      statusElement.textContent = "Gagal terhubung. Periksa Rules Realtime Database.";
+    }
+  }, { once: true });
 
-    count.textContent = total.toLocaleString("id-ID");
-    status.textContent = "Statistik berhasil diperbarui.";
-  } catch (error) {
-    count.textContent = "—";
-    status.textContent = "Penghitung belum tersedia.";
-  }
-})();
+}
 </script>
 
 </body>
