@@ -999,7 +999,7 @@ if (countElement && statusElement && acceptButton) {
 
       statusElement.textContent = "Statistik Firebase aktif · realtime";
       onValue(visitorsRef, snapshot => {
-        countElement.textContent = snapshot.numChildren().toLocaleString("id-ID");
+        countElement.textContent = snapshot.size.toLocaleString("id-ID");
       }, error => {
         console.error("Firebase visitor counter read:", error);
         countElement.textContent = "—";
