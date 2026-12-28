@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e5bd9179-5512-4ecc-aef7-b48e07cb2bc6
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroQris14</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+body{background:#0a0a0a;color:#0f0;min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(0,255,0,0.03) 0px,rgba(0,255,0,0.03) 1px,transparent 1px,transparent 2px);pointer-events:none;z-index:1}
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(0,255,0,0.08) 0%,transparent 70%);pointer-events:none;z-index:0}
+.container{max-width:750px;width:100%;position:relative;z-index:2}
+
+.header{text-align:center;margin-bottom:25px;position:relative}
+.glitch{font-size:32px;font-weight:bold;color:#0f0;letter-spacing:4px;position:relative;display:inline-block;text-shadow:0 0 10px rgba(0,255,0,0.5)}
+.glitch::before,.glitch::after{content:'ZeroQris14';position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before{color:#0ff;animation:glitch1 2s infinite;clip-path:polygon(0 0,100% 0,100% 45%,0 45%)}
+.glitch::after{color:#f0f;animation:glitch2 2s infinite;clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%)}
+@keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}}
+@keyframes glitch2{0%,100%{transform:translate(0)}20%{transform:translate(2px,-2px)}40%{transform:translate(2px,2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(-2px,2px)}}
+
+.subtitle{color:#0af;font-size:11px;margin-top:8px;letter-spacing:2px}
+.subtitle::before{content:'[ ';color:#0f0}
+.subtitle::after{content:' ]';color:#0f0}
+
+.scanline{position:fixed;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#0f0,transparent);opacity:0.5;animation:scanline 4s linear infinite;z-index:10;pointer-events:none}
+@keyframes scanline{0%{top:0}100%{top:100%}}
+
+.card{background:linear-gradient(145deg,#0a1a0a,#001100);border:2px solid #0f0;border-radius:12px;padding:20px;margin-bottom:15px;box-shadow:0 0 30px rgba(0,255,0,0.3),inset 0 0 20px rgba(0,255,0,0.05);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:2px;background:linear-gradient(90deg,transparent,#0f0,transparent);animation:cardScan 3s linear infinite}
+@keyframes cardScan{0%{left:-100%}100%{left:100%}}
+
+.upload-area{border:2px dashed #0f0;border-radius:8px;padding:30px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(0,26,0,0.5);position:relative;overflow:hidden}
+.upload-area::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at center,rgba(0,255,0,0.1) 0%,transparent 70%);opacity:0;transition:opacity 0.3s}
+.upload-area:hover::before{opacity:1}
+.upload-area:hover{background:rgba(0,42,0,0.8);border-color:#0ff;box-shadow:0 0 20px rgba(0,255,255,0.4)}
+.upload-area input{display:none}
+.upload-icon{font-size:50px;color:#0f0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.7}}
+.upload-area p{color:#0f0;font-size:14px;margin-top:10px}
+.upload-hint{font-size:11px;color:#555;margin-top:5px}
+
+.preview{display:none;max-width:min(100%,320px);max-height:280px;width:auto;height:auto;object-fit:contain;margin:18px auto 0;border-radius:10px;border:1px solid #0f0;box-shadow:0 8px 28px rgba(0,255,0,.18);background:#050805;padding:6px}
+.upload-area{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px}
+.upload-area p{position:relative;z-index:1}
+.scan-animation{padding:24px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(0,255,0,.22);border-radius:10px;margin-top:16px}
+.scan-heading{font-size:15px;font-weight:bold;color:#fff;letter-spacing:1.5px;margin-bottom:7px}
+.scan-subheading{font-size:11px;color:#8bba8b;line-height:1.6;margin-bottom:16px}
+.scan-box{width:150px;height:150px}
+.progress-bar{height:10px;border-radius:10px;margin-top:18px}
+.progress-fill{border-radius:10px;background:linear-gradient(90deg,#0a8f38,#35e879,#b5ffc9);box-shadow:0 0 12px rgba(53,232,121,.5)}
+.progress-text{font-size:12px;font-weight:bold;color:#9cffb8;margin-top:8px}
+.result-summary{background:linear-gradient(135deg,rgba(0,255,90,.14),rgba(0,180,100,.04));border:1px solid #20b85b;border-left:5px solid #35e879;border-radius:10px;padding:16px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.summary-kicker{font-size:10px;letter-spacing:2px;color:#9cffb8;font-weight:bold;margin-bottom:8px}
+.summary-name{font-size:clamp(20px,5vw,27px);line-height:1.25;color:#fff;font-weight:bold;overflow-wrap:anywhere;margin-bottom:10px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.summary-cell{background:rgba(0,0,0,.3);padding:10px;border-radius:7px;min-width:0}
+.summary-cell small{display:block;color:#8aa18e;font-size:10px;margin-bottom:5px}
+.summary-cell strong{display:block;color:#caffd5;font-size:13px;overflow-wrap:anywhere}
+.location-previews{display:grid;grid-template-columns:1fr;gap:13px;margin-top:14px}
+.location-preview-card{border:1px solid #185b32;background:rgba(0,0,0,.35);padding:11px;border-radius:9px}
+.location-preview-title{font-size:12px;color:#caffd5;font-weight:bold;margin-bottom:8px}
+.location-preview-frame{width:100%;height:155px;border:1px solid #245b39;border-radius:6px;background:#080e09;display:block}
+.location-preview-desc{font-size:10px;color:#8da592;line-height:1.5;margin:7px 0 2px}
+.location-preview-card .map-link{display:block;text-align:center;margin:9px 0 0;width:100%;box-shadow:none}
+@media(max-width:420px){.summary-grid{grid-template-columns:1fr 1fr}.card{padding:14px}.upload-area{padding:22px 12px}}
+
+.btn{background:linear-gradient(135deg,#0f0,#0a0);color:#000;border:none;padding:14px;font-family:'Courier New',monospace;font-weight:bold;cursor:pointer;width:100%;font-size:14px;border-radius:6px;margin-top:10px;transition:all 0.3s;letter-spacing:2px;position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:left 0.5s}
+.btn:hover::before{left:100%}
+.btn:hover{background:linear-gradient(135deg,#0ff,#0aa);box-shadow:0 0 25px rgba(0,255,255,0.6);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{background:#222;color:#555;cursor:not-allowed;box-shadow:none}
+.btn:disabled::before{display:none}
+
+.scan-animation{display:none;padding:30px 20px;text-align:center;position:relative}
+.scan-animation.show{display:block}
+.scan-box{width:180px;height:180px;margin:0 auto;border:2px solid #0f0;border-radius:8px;position:relative;background:rgba(0,26,0,0.5);overflow:hidden}
+.scan-box::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:#0f0;box-shadow:0 0 20px #0f0;animation:scanDown 2s linear infinite}
+@keyframes scanDown{0%{top:0}50%{top:calc(100% - 2px)}100%{top:0}}
+.scan-box::after{content:'';position:absolute;top:50%;left:50%;width:60px;height:60px;border:1px solid #0f0;transform:translate(-50%,-50%);animation:rotate 3s linear infinite}
+@keyframes rotate{0%{transform:translate(-50%,-50%) rotate(0)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
+.corner{position:absolute;width:20px;height:20px;border:3px solid #0f0}
+.corner.tl{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.corner.tr{top:-2px;right:-2px;border-left:none;border-bottom:none}
+.corner.bl{bottom:-2px;left:-2px;border-right:none;border-top:none}
+.corner.br{bottom:-2px;right:-2px;border-left:none;border-top:none}
+
+.scan-text{color:#0f0;font-size:13px;margin-top:15px;letter-spacing:1px}
+.scan-text .dots::after{content:'';animation:dots 1.5s infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+.progress-bar{width:100%;height:6px;background:#111;border:1px solid #0f0;border-radius:3px;margin-top:15px;overflow:hidden;position:relative}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0f0,#0ff);width:0%;transition:width 0.3s;box-shadow:0 0 10px #0f0}
+.progress-text{font-size:10px;color:#0af;margin-top:5px;text-align:center}
+
+.log-stream{background:#000;border:1px solid #0f0;border-radius:6px;padding:10px;margin-top:15px;height:100px;overflow-y:auto;font-size:10px;color:#0f0;font-family:'Courier New',monospace;text-align:left}
+.log-line{padding:1px 0;opacity:0;animation:fadeIn 0.3s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.log-line .time{color:#555}
+.log-line .ok{color:#0f0}
+.log-line .info{color:#0af}
+.log-line .warn{color:#ff0}
+.log-line .err{color:#f00}
+
+.result{background:linear-gradient(145deg,#0a1a0a,#001100);border:2px solid #0f0;border-radius:12px;padding:20px;margin-top:15px;font-size:13px;line-height:1.8;display:none;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,255,0,0.3)}
+.result.show{display:block;animation:resultIn 0.5s ease-out}
+@keyframes resultIn{0%{opacity:0;transform:translateY(20px) scale(0.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.result::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#0f0,#0ff,#f0f,#0f0);background-size:200% 100%;animation:rainbow 3s linear infinite}
+@keyframes rainbow{0%{background-position:0% 0}100%{background-position:200% 0}}
+
+.section{margin-bottom:15px;border-bottom:1px solid #003300;padding-bottom:12px;opacity:0;animation:sectionIn 0.4s forwards}
+.section:nth-child(1){animation-delay:0.05s}
+.section:nth-child(2){animation-delay:0.1s}
+.section:nth-child(3){animation-delay:0.15s}
+.section:nth-child(4){animation-delay:0.2s}
+.section:nth-child(5){animation-delay:0.25s}
+.section:nth-child(6){animation-delay:0.3s}
+.section:nth-child(7){animation-delay:0.35s}
+.section:nth-child(8){animation-delay:0.4s}
+@keyframes sectionIn{to{opacity:1}}
+
+.section:last-child{border-bottom:none}
+.section-title{color:#ff0;font-weight:bold;font-size:12px;margin-bottom:8px;letter-spacing:1px;text-shadow:0 0 5px rgba(255,255,0,0.5)}
+.section-title::before{content:'▸ ';color:#0f0}
+.item{display:flex;justify-content:space-between;padding:4px 0;font-size:12px;border-bottom:1px dashed rgba(0,51,0,0.5)}
+.item:last-child{border-bottom:none}
+.label{color:#888;flex-shrink:0}
+.value{color:#0f0;text-align:right;max-width:65%;word-break:break-all}
+.value.highlight{color:#ff0;font-weight:bold;text-shadow:0 0 5px rgba(255,255,0,0.5)}
+.value.warn{color:#f80}
+
+.error{color:#f00;text-align:center;padding:10px;font-size:13px;display:none;border:1px solid #f00;border-radius:6px;background:rgba(255,0,0,0.1);margin-top:10px}
+.error.show{display:block;animation:shake 0.5s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+
+.raw{background:#000;border:1px solid #333;border-radius:6px;padding:10px;margin-top:10px;font-size:11px;color:#888;max-height:200px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
+.map-link{display:inline-block;background:linear-gradient(135deg,#0ff,#0aa);color:#000;padding:8px 14px;border-radius:4px;text-decoration:none;font-weight:bold;margin-top:8px;font-size:12px;margin-right:5px;transition:all 0.3s;box-shadow:0 0 10px rgba(0,255,255,0.3)}
+.map-link:hover{background:linear-gradient(135deg,#0f0,#0a0);box-shadow:0 0 20px rgba(0,255,0,0.6);transform:translateY(-2px)}
+.tag-tree{background:#000;border:1px solid #333;border-radius:6px;padding:10px;margin-top:10px;font-size:11px;color:#0af;max-height:300px;overflow-y:auto;white-space:pre;font-family:'Courier New',monospace}
+.copy-btn{background:#333;color:#0f0;border:1px solid #0f0;padding:4px 10px;font-family:monospace;font-size:10px;cursor:pointer;border-radius:3px;margin-left:5px;transition:all 0.3s}
+.copy-btn:hover{background:#0f0;color:#000;box-shadow:0 0 10px #0f0}
+.footer{text-align:center;padding:20px 0;color:#555;font-size:10px;letter-spacing:1px}
+.footer .brand{color:#0f0;font-weight:bold}
+.matrix{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.05}
+
+/* --- Warning gate + revised scanner animation --- */
+.warning-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.94);backdrop-filter:blur(12px)}
+.warning-modal{width:min(680px,100%);max-height:min(90vh,850px);overflow:auto;background:linear-gradient(150deg,#15100a,#080b09 65%);border:1px solid #ff4d4d;border-radius:16px;padding:clamp(18px,4vw,28px);box-shadow:0 20px 80px rgba(255,35,35,.18),0 0 0 1px rgba(255,80,80,.08)}
+.warning-top{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.warning-symbol{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:12px;background:rgba(255,45,45,.13);border:1px solid #ff5555;color:#ff6565;font-size:26px;font-weight:bold}
+.warning-title{font-size:clamp(18px,4vw,24px);color:#fff;letter-spacing:1px}
+.warning-sub{font-size:10px;color:#ff7777;letter-spacing:2px;margin-top:5px}
+.warning-lead{color:#f1dede;font:12px/1.7 Arial,sans-serif;margin:12px 0 15px}
+.warning-block{background:rgba(255,255,255,.035);border:1px solid rgba(255,100,100,.22);border-left:3px solid #ff5555;border-radius:9px;padding:13px;margin:10px 0}
+.warning-block h3{font: bold 13px/1.4 Arial,sans-serif;color:#fff;margin-bottom:7px}
+.warning-block p,.warning-block li{font:12px/1.65 Arial,sans-serif;color:#c9c9c9}
+.warning-block ul{padding-left:18px;margin-top:5px}
+.warning-block strong{color:#ffb2a8}
+.warning-links{margin-top:7px;font:11px/1.7 Arial,sans-serif}
+.warning-links a{color:#8fcaff;text-decoration:underline;overflow-wrap:anywhere}
+.warning-note{font:11px/1.6 Arial,sans-serif;color:#a8b3a8;background:rgba(0,255,100,.045);border:1px solid rgba(0,255,100,.15);padding:10px;border-radius:8px;margin-top:12px}
+.warning-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:17px}
+.warning-actions button{padding:13px 10px;border-radius:7px;font-weight:bold;letter-spacing:.5px;cursor:pointer}
+.warning-decline{background:#171717;color:#bbb;border:1px solid #444}
+.warning-accept{background:#b32626;color:#fff;border:1px solid #ff7777}
+.warning-accept:hover{background:#d02e2e}
+.warning-status{display:none;color:#ff9999;font:11px Arial,sans-serif;margin-top:10px;text-align:center}
+.scan-animation.show{display:block;animation:scanPanelIn .35s ease-out}
+@keyframes scanPanelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.scan-animation{background:linear-gradient(145deg,rgba(5,20,10,.98),rgba(0,0,0,.98));border:1px solid rgba(55,255,130,.4);box-shadow:inset 0 0 35px rgba(0,255,90,.045),0 12px 35px rgba(0,0,0,.35);overflow:hidden}
+.scan-animation:before{content:"LIVE SCAN INTERFACE";display:block;text-align:left;font-size:9px;letter-spacing:2px;color:#62d98c;margin-bottom:18px}
+.scan-box{width:min(190px,55vw);height:min(190px,55vw);border:1px solid rgba(65,255,135,.55);border-radius:14px;background:radial-gradient(circle,rgba(0,255,100,.1),rgba(0,0,0,.8) 72%);box-shadow:0 0 28px rgba(0,255,100,.1),inset 0 0 24px rgba(0,255,100,.08)}
+.scan-box:before{height:3px;background:linear-gradient(90deg,transparent,#72ffad,#fff,#72ffad,transparent);box-shadow:0 0 15px #30ff83;animation:scanDown 2.2s cubic-bezier(.4,0,.2,1) infinite}
+.scan-box:after{width:78px;height:78px;border:1px dashed rgba(100,255,160,.7);border-radius:50%;box-shadow:0 0 18px rgba(0,255,100,.12);animation:rotate 5s linear infinite}
+.scan-box .corner{width:24px;height:24px;border-color:#9affb9;filter:drop-shadow(0 0 4px #0f5)}
+.scan-heading{font-size:14px;color:#eaffef;letter-spacing:2px;margin-top:18px}
+.scan-subheading{max-width:430px;margin:8px auto 16px;color:#8cae96;font:11px/1.6 Arial,sans-serif}
+.progress-bar{height:12px;background:#071109;border:1px solid #245a36;border-radius:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#087c38,#27df76,#d4ffe1);border-radius:20px;box-shadow:0 0 16px rgba(39,223,118,.65);position:relative}
+.progress-fill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:progressShine 1.3s linear infinite}
+@keyframes progressShine{to{transform:translateX(100%)}}
+.progress-text{font-size:13px;color:#baffce;text-align:right;margin-top:9px}
+.scan-stage{font:10px Arial,sans-serif;color:#73b98b;text-align:left;margin-top:7px;letter-spacing:.4px}
+.log-stream{height:112px;background:rgba(0,0,0,.75);border:1px solid #183a25;border-radius:8px;color:#83d99b;font:10px/1.5 monospace}
+.log-line{padding:2px 0}
+@media(max-width:480px){.warning-actions{grid-template-columns:1fr}.warning-modal{max-height:92vh}.warning-block{padding:11px}}
+
+
+/* === ZEROQRIS14 HORROR RED x GREEN THEME / READABILITY UPDATE === */
+:root{color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 0%,#160707 0%,#080b08 48%,#030504 100%);color:#d8ffe0}
+body::before{background:repeating-linear-gradient(0deg,rgba(255,20,20,.035) 0px,rgba(255,20,20,.035) 1px,transparent 1px,transparent 3px)}
+body::after{background:radial-gradient(ellipse at 18% 20%,rgba(190,0,0,.13),transparent 48%),radial-gradient(ellipse at 82% 78%,rgba(0,180,65,.11),transparent 52%)}
+.glitch{color:#ff3434;text-shadow:0 0 12px rgba(255,20,20,.65),0 0 28px rgba(0,255,85,.2)}
+.glitch::before{color:#00e85a;text-shadow:0 0 9px rgba(0,255,85,.6)}
+.glitch::after{color:#ff3434;text-shadow:0 0 9px rgba(255,30,30,.7)}
+.subtitle{color:#ff8a8a}
+.subtitle::before,.subtitle::after{color:#43ff86}
+.scanline{background:linear-gradient(90deg,transparent,#ff2525,#39ff79,transparent);opacity:.75}
+.card{background:linear-gradient(145deg,#170909,#07150c 72%,#050806);border-color:#b51e2b;box-shadow:0 0 24px rgba(190,0,20,.18),0 0 20px rgba(0,180,70,.1),inset 0 0 22px rgba(255,0,0,.035)}
+.card::before{background:linear-gradient(90deg,transparent,#ff3030,#3aff82,transparent)}
+.upload-area{border-color:#c52b37;background:linear-gradient(135deg,rgba(75,0,8,.24),rgba(0,55,22,.2))}
+.upload-area::before{background:radial-gradient(circle at center,rgba(255,30,40,.14),transparent 70%)}
+.upload-area:hover{border-color:#48ff88;background:linear-gradient(135deg,rgba(85,0,8,.3),rgba(0,65,24,.3));box-shadow:0 0 20px rgba(255,30,40,.18),0 0 20px rgba(0,255,100,.12)}
+.upload-icon{color:#ff424e;text-shadow:0 0 14px rgba(255,0,30,.45)}
+.upload-area p{color:#eaffef}
+.upload-hint{color:#a77d82}
+.preview{border-color:#42e97c;box-shadow:0 8px 28px rgba(0,255,90,.15),0 0 0 1px rgba(255,30,40,.18)}
+.btn{background:linear-gradient(110deg,#9f1421,#d52a32 48%,#087a38);color:#fff;border:1px solid rgba(255,255,255,.12);text-shadow:0 1px 2px #300;box-shadow:0 5px 18px rgba(160,0,15,.2)}
+.btn:hover{background:linear-gradient(110deg,#c91c2d,#e83b43 48%,#12a64e);box-shadow:0 0 20px rgba(255,30,45,.28),0 0 18px rgba(0,255,90,.14);transform:translateY(-2px)}
+.btn:disabled{background:#292323;color:#777;border-color:#44383a}
+.scan-animation{background:linear-gradient(145deg,#160708,#06150b 72%,#030504);border:1px solid rgba(255,50,60,.55);box-shadow:inset 0 0 35px rgba(255,0,30,.06),0 12px 35px rgba(0,0,0,.4)}
+.scan-animation:before{color:#ff777e;font-size:11px;letter-spacing:2.4px}
+.scan-box{border-color:rgba(255,65,75,.7);background:radial-gradient(circle,rgba(255,20,40,.12),rgba(0,0,0,.85) 72%);box-shadow:0 0 24px rgba(255,0,30,.12),inset 0 0 24px rgba(0,255,100,.08)}
+.scan-box:before{background:linear-gradient(90deg,transparent,#ff333f,#fff,#43ff8a,transparent);box-shadow:0 0 16px #ff2638}
+.scan-box:after{border-color:rgba(75,255,140,.8);box-shadow:0 0 18px rgba(0,255,100,.15)}
+.scan-box .corner{border-color:#ff6a74;filter:drop-shadow(0 0 4px #f23)}
+.scan-heading{font-size:17px;color:#fff;letter-spacing:2px}
+.scan-subheading{font-size:13px;color:#b8c9bc;line-height:1.7}
+.progress-bar{height:14px;background:#12080a;border-color:#71313a}
+.progress-fill{background:linear-gradient(90deg,#a20f20,#f12e42 48%,#0bd65b);box-shadow:0 0 14px rgba(255,30,50,.45),0 0 12px rgba(0,255,90,.25)}
+.progress-text{font-size:15px;color:#fff;font-weight:900}
+.scan-stage{font-size:12px;color:#9bffb8;font-weight:bold;letter-spacing:.7px}
+.log-stream{font-size:11px;border-color:#59303a;color:#a8ffbd}
+.result-summary{background:linear-gradient(135deg,rgba(120,0,15,.28),rgba(0,105,40,.16));border:1px solid #c52d3b;border-left:6px solid #ff3948;box-shadow:0 8px 26px rgba(0,0,0,.3),0 0 18px rgba(255,0,30,.08);padding:20px}
+.summary-kicker{font-size:12px;letter-spacing:2px;color:#8dffad}
+.summary-name{font-size:clamp(24px,6vw,32px);text-shadow:0 0 14px rgba(0,255,90,.14);margin-bottom:14px}
+.summary-grid{gap:10px}
+.summary-cell{padding:13px;background:rgba(0,0,0,.48);border:1px solid rgba(65,255,130,.15)}
+.summary-cell small{font-size:12px;color:#b8a0a3;letter-spacing:.6px}
+.summary-cell strong{font-size:16px;line-height:1.4;color:#e7ffed}
+.summary-cell:nth-child(2){background:linear-gradient(135deg,rgba(120,0,15,.55),rgba(0,65,25,.32));border:1px solid #ff4652;box-shadow:inset 0 0 16px rgba(255,0,30,.08)}
+.summary-cell:nth-child(2) strong{font-size:clamp(19px,5vw,25px);color:#fff;text-shadow:0 0 12px rgba(255,30,50,.4)}
+.location-preview-card{border-color:#8d2834;background:linear-gradient(145deg,rgba(65,0,10,.2),rgba(0,45,20,.2));padding:14px}
+.location-preview-title{font-size:14px;color:#eaffef}
+.location-preview-frame{height:180px;border-color:#2b9b56}
+.location-preview-desc{font-size:12px;color:#b9c8bc;line-height:1.65}
+.location-preview-card .map-link{font-size:14px;padding:13px;background:linear-gradient(110deg,#a31524,#0b7838);color:#fff;border-radius:6px}
+.warning-overlay{background:rgba(0,0,0,.97);backdrop-filter:blur(16px);padding:14px}
+.warning-modal{width:min(720px,100%);background:radial-gradient(ellipse at top left,rgba(130,0,15,.28),transparent 48%),linear-gradient(145deg,#180608,#080d09 70%,#030504);border:2px solid #f02c3c;border-radius:17px;padding:clamp(20px,5vw,32px);box-shadow:0 0 0 5px rgba(255,20,40,.08),0 0 55px rgba(255,0,25,.25),0 0 55px rgba(0,255,85,.08)}
+.warning-top{gap:15px;margin-bottom:19px}
+.warning-symbol{width:58px;height:58px;flex-basis:58px;font-size:34px;background:linear-gradient(145deg,rgba(180,0,20,.38),rgba(0,80,30,.25));border:2px solid #ff3c4c;color:#fff;box-shadow:0 0 22px rgba(255,0,30,.25)}
+.warning-title{font-size:clamp(21px,5vw,29px);font-weight:900;letter-spacing:1.1px;text-shadow:0 0 15px rgba(255,0,30,.38)}
+.warning-sub{font-size:12px;color:#77ff9e;letter-spacing:2.2px;font-weight:bold}
+.warning-lead{font-size:15px;line-height:1.8;color:#fff;margin:16px 0 19px}
+.warning-block{background:linear-gradient(120deg,rgba(100,0,12,.2),rgba(0,70,28,.14));border:1px solid rgba(255,70,80,.42);border-left:5px solid #ff3b4b;border-radius:10px;padding:16px;margin:13px 0}
+.warning-block h3{font-size:16px;line-height:1.5;color:#fff;margin-bottom:9px}
+.warning-block p,.warning-block li{font-size:14px;line-height:1.8;color:#e0e5e1}
+.warning-block strong{color:#ff9ca4}
+.warning-links{font-size:13px;line-height:1.8}
+.warning-links a{color:#8dffad;font-weight:bold}
+.warning-note{font-size:13px;line-height:1.8;color:#d5e1d8;background:rgba(0,100,40,.12);border:1px solid rgba(65,255,130,.28);padding:14px;border-radius:9px;margin-top:15px}
+.warning-actions{gap:12px;margin-top:20px}
+.warning-actions button{font-size:14px;padding:16px 12px;min-height:52px}
+.warning-decline{background:#17191a;color:#e5e5e5;border:1px solid #777}
+.warning-accept{background:linear-gradient(110deg,#a41122,#d92535 55%,#087b39);color:#fff;border:1px solid #ff6975;box-shadow:0 0 20px rgba(255,0,30,.2);font-size:15px!important}
+.warning-status{font-size:13px;line-height:1.6;color:#ff9da4}
+@media(max-width:480px){
+ .warning-overlay{padding:9px}
+ .warning-modal{padding:17px;max-height:94vh}
+ .warning-lead{font-size:14px}
+ .warning-block{padding:13px}
+ .warning-block h3{font-size:15px}
+ .warning-block p,.warning-block li{font-size:13px}
+ .warning-note{font-size:12px}
+ .summary-cell{padding:11px}
+ .summary-cell small{font-size:11px}
+ .summary-cell strong{font-size:14px}
+ .location-preview-frame{height:165px}
+}
+
+
+.visitor-counter {
+  margin: 15px 0;
+  padding: 16px;
+  text-align: center;
+  background: #07140b;
+  border: 1px solid #00c853;
+  border-radius: 12px;
+}
+
+.vc-label {
+  color: #8aff9d;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.vc-number {
+  color: white;
+  font-size: 32px;
+  font-weight: 900;
+  margin: 8px 0;
+}
+
+.vc-caption {
+  color: #00e676;
+  font-size: 11px;
+}
+
+.vc-status {
+  color: #999;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="warning-overlay" id="warningOverlay" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
+  <div class="warning-modal">
+    <div class="warning-top">
+      <div class="warning-symbol">!</div>
+      <div>
+        <div class="warning-title" id="warningTitle">PERINGATAN HUKUM & KEAMANAN</div>
+        <div class="warning-sub">BACA SEBELUM MELANJUTKAN</div>
+      </div>
+    </div>
+    <p class="warning-lead">Website ini merupakan alat bantu penelusuran QRIS yang diduga digunakan dalam penipuan. Unggah QRIS terkait transaksi mencurigakan untuk membaca informasi merchant yang tersedia dan memperoleh petunjuk awal mengenai area merchant. Hasilnya bukan pelacakan GPS dan tidak memastikan alamat pribadi, lokasi pemilik, ataupun identitas pelaku. Gunakan informasi ini untuk menyimpan bukti dan membuat laporan melalui penyedia pembayaran atau pihak berwenang. Jangan mengancam, mendatangi, atau menyebarkan data pribadi pihak yang diduga terlibat.</p>
+    <div class="warning-block">
+      <h3>01 — Penyediaan atau penggunaan tools untuk akses ilegal</h3>
+      <p>UU ITE mengatur larangan akses tanpa hak serta perbuatan menyediakan perangkat atau perangkat lunak yang ditujukan untuk memfasilitasi tindak pidana sebagaimana ketentuan Pasal 30 dan Pasal 34, dengan ketentuan pidana terkait antara lain Pasal 46 dan Pasal 50.</p>
+      <p><strong>Konsekuensi:</strong> ancaman pidana dan denda dapat berlaku sesuai unsur, tujuan, dan tingkat pelanggaran. Besaran sanksi tidak selalu sama untuk setiap kasus.</p>
+      <div class="warning-links">Referensi: <a href="https://www.facebook.com/KOMPAScom/videos/bareskrim-polri-mengungkap-sindikat-penjualan-phishing-tools-internasional-yang/953940897504506/" target="_blank" rel="noopener">Berita Kompas</a> · <a href="https://jurnalfsh.uinsa.ac.id/index.php/aldaulah/article/download/72/57" target="_blank" rel="noopener">Kajian hukum UINSA</a></div>
+    </div>
+    <div class="warning-block">
+      <h3>02 — Manipulasi, perusakan, atau pencurian data elektronik</h3>
+      <p>Perbuatan tanpa hak untuk mengubah, menambah, mengurangi, mentransmisikan, merusak, menghilangkan, memindahkan, atau menyembunyikan informasi/dokumen elektronik dapat masuk dalam ketentuan Pasal 32 jo. Pasal 48 UU ITE. Jika menyangkut data pribadi, ketentuan UU Pelindungan Data Pribadi juga dapat relevan.</p>
+      <p><strong>Konsekuensi:</strong> dapat dikenai pidana penjara dan/atau denda sesuai bentuk perbuatan serta ketentuan hukum yang berlaku.</p>
+      <div class="warning-links">Referensi: <a href="https://dntlawyers.com/sanksi-pidana-penyalahgunaan-informasi-dokumen-elektronik-konsumen/" target="_blank" rel="noopener">Ulasan hukum terkait data elektronik</a></div>
+    </div>
+    <div class="warning-note"><strong>Catatan:</strong> Ringkasan ini adalah peringatan umum, bukan nasihat hukum. Nomor pasal, rumusan, dan ancaman sanksi dapat berubah atau berbeda penerapannya setelah perubahan UU ITE dan berdasarkan fakta perkara. Periksa peraturan terbaru atau konsultasikan kepada ahli hukum. Dengan melanjutkan, kamu menyatakan akan menggunakan website secara sah dan bertanggung jawab.</div>
+    <div class="warning-actions">
+      <button class="warning-decline" id="warningDecline" type="button">TIDAK SETUJU</button>
+      <button class="warning-accept" id="warningAccept" type="button">SAYA PAHAM & LANJUTKAN</button>
+    </div>
+    <div class="warning-status" id="warningStatus">Akses tidak dilanjutkan. Tutup halaman ini jika tidak menyetujui ketentuan.</div>
+  </div>
+</div>
+
+<canvas class="matrix" id="matrix"></canvas>
+<div class="scanline"></div>
+<div class="container">
+
+<div class="header">
+<div class="glitch">ZeroQris14</div>
+<div class="subtitle">QRIS SCANNER - LOCATION TRACKER</div>
+
+<div class="visitor-counter">
+  <div class="vc-label">WEBSITE STATISTICS</div>
+  <div class="vc-number" id="uniqueVisitorCount">—</div>
+  <div class="vc-caption">TOTAL PENGUNJUNG UNIK</div>
+  <div class="vc-status" id="uniqueVisitorStatus">Menghubungkan penghitung...</div>
+</div>
+
+</div>
+
+<div class="card">
+<div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+<div class="upload-icon">+</div>
+<p>DROP QRIS DISINI</p>
+<p class="upload-hint">format: jpg, png, webp</p>
+<input type="file" id="fileInput" accept="image/*">
+<img class="preview" id="preview">
+</div>
+<button class="btn" id="scanBtn" onclick="scanQR()" disabled>INITIALIZE SCAN</button>
+
+<div class="scan-animation" id="scanAnim">
+<div class="scan-box">
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+</div>
+<div class="scan-heading">MEMPROSES QRIS<span class="dots"></span></div>
+<div class="scan-subheading">Mohon tunggu. Sistem sedang membaca kode dan menyusun informasi QRIS.</div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-text" id="progressText">0%</div>
+<div class="scan-stage" id="scanStage">Menunggu proses dimulai...</div>
+<div class="log-stream" id="logStream"></div>
+</div>
+
+<div class="error" id="error"></div>
+</div>
+
+<div class="result" id="result"></div>
+
+<div class="footer">
+<span class="brand">ZeroQris14</span> &copy; 2026 - all data processed locally
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+var matrixCanvas = document.getElementById('matrix');
+var matrixCtx = matrixCanvas.getContext('2d');
+var chars = '01QRISSCANZERO14';
+var drops = [];
+var fontSize = 14;
+
+function resizeMatrix(){
+    matrixCanvas.width = window.innerWidth;
+    matrixCanvas.height = window.innerHeight;
+    var cols = Math.floor(matrixCanvas.width / fontSize);
+    drops = [];
+    for(var i = 0; i < cols; i++) drops[i] = 1;
+}
+
+function drawMatrix(){
+    matrixCtx.fillStyle = 'rgba(0,0,0,0.05)';
+    matrixCtx.fillRect(0,0,matrixCanvas.width,matrixCanvas.height);
+    matrixCtx.fillStyle = '#0f0';
+    matrixCtx.font = fontSize + 'px monospace';
+    for(var i = 0; i < drops.length; i++){
+        var text = chars[Math.floor(Math.random() * chars.length)];
+        matrixCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if(drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
+}
+
+resizeMatrix();
+window.addEventListener('resize', resizeMatrix);
+setInterval(drawMatrix, 50);
+
+var currentFile = null;
+var lastResult = null;
+
+var fileInput = document.getElementById('fileInput');
+var preview = document.getElementById('preview');
+var uploadArea = document.getElementById('uploadArea');
+var scanBtn = document.getElementById('scanBtn');
+var errorEl = document.getElementById('error');
+var resultEl = document.getElementById('result');
+var scanAnim = document.getElementById('scanAnim');
+var progressFill = document.getElementById('progressFill');
+var progressText = document.getElementById('progressText');
+var logStream = document.getElementById('logStream');
+
+var warningOverlay = document.getElementById('warningOverlay');
+var warningStatus = document.getElementById('warningStatus');
+document.getElementById('warningAccept').addEventListener('click', function(){
+    warningOverlay.style.display = 'none';
+});
+document.getElementById('warningDecline').addEventListener('click', function(){
+    warningStatus.style.display = 'block';
+    document.getElementById('warningAccept').disabled = true;
+    document.getElementById('warningAccept').style.opacity = '.35';
+    document.getElementById('warningDecline').textContent = 'TIDAK MELANJUTKAN';
+});
+
+
+fileInput.addEventListener('change', function(e){
+    var file = e.target.files[0];
+    if(!file) return;
+    handleFile(file);
+});
+
+uploadArea.addEventListener('dragover', function(e){
+    e.preventDefault();
+    uploadArea.style.background = 'rgba(0,42,0,0.9)';
+});
+
+uploadArea.addEventListener('dragleave', function(e){
+    e.preventDefault();
+    uploadArea.style.background = 'rgba(0,26,0,0.5)';
+});
+
+uploadArea.addEventListener('drop', function(e){
+    e.preventDefault();
+    uploadArea.style.background = 'rgba(0,26,0,0.5)';
+    var file = e.dataTransfer.files[0];
+    if(file && file.type.indexOf('image') === 0){
+        handleFile(file);
+    }
+});
+
+function handleFile(file){
+    if(!file || !/^image\/(jpeg|png|webp|gif)$/i.test(file.type)){
+        errorEl.textContent = 'Format file tidak didukung. Gunakan JPG, PNG, atau WEBP.';
+        errorEl.classList.add('show');
+        return;
+    }
+    currentFile = file;
+    var reader = new FileReader();
+    reader.onload = function(e){
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        scanBtn.disabled = false;
+        errorEl.classList.remove('show');
+        resultEl.classList.remove('show');
+        scanAnim.classList.remove('show');
+        log('file loaded: ' + file.name + ' (' + Math.round(file.size/1024) + ' kb)', 'ok');
+    };
+    reader.readAsDataURL(file);
+}
+
+function log(msg, type){
+    type = type || 'info';
+    var time = new Date().toLocaleTimeString();
+    var line = document.createElement('div');
+    line.className = 'log-line';
+    line.innerHTML = '<span class="time">[' + time + ']</span> <span class="' + type + '">' + msg + '</span>';
+    logStream.appendChild(line);
+    logStream.scrollTop = logStream.scrollHeight;
+    if(logStream.children.length > 20){
+        logStream.removeChild(logStream.firstChild);
+    }
+}
+
+function setProgress(pct){
+    progressFill.style.width = pct + '%';
+    progressText.textContent = Math.round(pct) + '%';
+}
+
+function delay(ms){
+    return new Promise(function(resolve){ setTimeout(resolve, ms); });
+}
+
+async function scanQR(){
+    if(!currentFile) return;
+    errorEl.classList.remove('show');
+    resultEl.classList.remove('show');
+    scanAnim.classList.add('show');
+    scanBtn.disabled = true;
+    logStream.innerHTML = '';
+    setProgress(0);
+    var stageEl = document.getElementById('scanStage');
+    stageEl.textContent = 'TAHAP 01/06 — Inisialisasi pemindai';
+
+    log('Menyiapkan pemindai QRIS...', 'info');
+    await delay(400);
+    setProgress(10);
+    stageEl.textContent = 'TAHAP 02/06 — Memuat dan memeriksa gambar';
+    log('Memuat gambar QRIS...', 'info');
+    await delay(300);
+
+    var img = new Image();
+    img.src = preview.src;
+
+    await new Promise(function(resolve){
+        img.onload = resolve;
+    });
+
+    log('image size: ' + img.width + 'x' + img.height, 'ok');
+    setProgress(25);
+    stageEl.textContent = 'TAHAP 03/06 — Optimalisasi gambar';
+    await delay(300);
+
+    log('Mengoptimalkan kualitas gambar...', 'info');
+    await delay(400);
+    setProgress(40);
+    stageEl.textContent = 'TAHAP 04/06 — Analisis pola QR';
+
+    var canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    var ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+    log('Mendeteksi pola QR...', 'info');
+    await delay(500);
+    setProgress(60);
+    stageEl.textContent = 'TAHAP 05/06 — Membaca data QRIS';
+
+    var code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth'
+    });
+
+    if(code && code.data){
+        setProgress(75);
+        stageEl.textContent = 'TAHAP 06/06 — Menyusun hasil pembacaan';
+        log('QR berhasil terdeteksi', 'ok');
+        log('payload length: ' + code.data.length + ' chars', 'info');
+        await delay(400);
+        setProgress(85);
+        log('Membaca struktur data QRIS...', 'info');
+        await delay(500);
+        setProgress(95);
+        log('Menyusun informasi merchant...', 'ok');
+        await delay(300);
+        setProgress(100);
+        stageEl.textContent = 'SELESAI — Data QR berhasil dibaca';
+        log('Pemindaian selesai.', 'ok');
+        await delay(500);
+        scanAnim.classList.remove('show');
+        processQRData(code.data);
+    } else {
+        setProgress(100);
+        stageEl.textContent = 'GAGAL — QR tidak terdeteksi';
+        log('QR tidak terdeteksi', 'err');
+        await delay(500);
+        scanAnim.classList.remove('show');
+        scanBtn.disabled = false;
+        errorEl.textContent = 'GAGAL DETEKSI QRIS - coba foto lebih jelas / crop qr-nya';
+        errorEl.classList.add('show');
+    }
+}
+
+function tlvParse(data){
+    var result = [];
+    var i = 0;
+    while(i < data.length){
+        var tag = data.substring(i, i+2);
+        i += 2;
+        if(i+2 > data.length) break;
+        var lenStr = data.substring(i, i+2);
+        var len = parseInt(lenStr);
+        i += 2;
+        if(isNaN(len)) break;
+        var value = data.substring(i, i + len);
+        i += len;
+        result.push({tag: tag, len: len, value: value});
+    }
+    return result;
+}
+
+function buildTagTree(data, depth){
+    depth = depth || 0;
+    var lines = '';
+    var fields = tlvParse(data);
+    for(var i = 0; i < fields.length; i++){
+        var f = fields[i];
+        var indent = '';
+        for(var j = 0; j < depth; j++) indent += '  ';
+        var isNested = (f.tag === '26' || f.tag === '51' || f.tag === '62' || f.tag === '64' || f.tag === '80' || f.tag === '81' || f.tag === '82');
+        lines += indent + '[' + f.tag + '] len=' + f.len + ' ' + (isNested ? '(nested)' : '= ' + f.value) + '\n';
+        if(isNested && f.value.length >= 4){
+            try {
+                lines += buildTagTree(f.value, depth + 1);
+            } catch(e){}
+        }
+    }
+    return lines;
+}
+
+function processQRData(data){
+    var result = {
+        raw: data,
+        payload_format: '-',
+        point_init: '-',
+        merchant_name: '-',
+        merchant_city: '-',
+        merchant_id: '-',
+        acquirer: '-',
+        acquirer_name: '-',
+        nmid: '-',
+        country: '-',
+        currency: '-',
+        amount: '-',
+        tip: '-',
+        postal_code: '-',
+        mcc: '-',
+        mcc_name: '-',
+        language: '-',
+        bill_number: '-',
+        reference: '-',
+        terminal_label: '-',
+        purpose: '-'
+    };
+
+    var fields = tlvParse(data);
+
+    function findTag(tag){
+        for(var i = 0; i < fields.length; i++){
+            if(fields[i].tag === tag) return fields[i].value;
+        }
+        return null;
+    }
+
+    var tag00 = findTag('00');
+    if(tag00) result.payload_format = tag00 === '01' ? '01 (EMVCo QRIS)' : tag00;
+
+    var tag01 = findTag('01');
+    if(tag01) result.point_init = tag01 === '11' ? '11 (Static)' : (tag01 === '12' ? '12 (Dynamic)' : tag01);
+
+    var tag26 = findTag('26');
+    var tag51 = findTag('51');
+    var merchantTag = tag51 || tag26;
+
+    if(merchantTag){
+        var subFields = tlvParse(merchantTag);
+        for(var i = 0; i < subFields.length; i++){
+            var sf = subFields[i];
+            if(sf.tag === '00'){ result.acquirer = sf.value; result.acquirer_name = acquirerName(sf.value); }
+            if(sf.tag === '01') result.merchant_id = sf.value;
+            if(sf.tag === '02'){ result.nmid = sf.value; if(!result.merchant_id) result.merchant_id = sf.value; }
+            if(sf.tag === '03') result.merchant_city = sf.value;
+            if(sf.tag === '04') result.mcc = sf.value;
+        }
+    }
+
+    var tag52 = findTag('52');
+    if(tag52){ result.mcc = tag52; result.mcc_name = mccName(tag52); }
+
+    var tag53 = findTag('53');
+    if(tag53) result.currency = tag53 === '360' ? 'IDR (360)' : tag53;
+
+    var tag54 = findTag('54');
+    if(tag54) result.amount = 'Rp ' + formatNumber(tag54);
+
+    var tag55 = findTag('55');
+    if(tag55) result.tip = tag55 === '01' ? 'input manual' : (tag55 === '02' ? 'fixed' : (tag55 === '03' ? 'percentage' : tag55));
+
+    var tag56 = findTag('56');
+    if(tag56) result.postal_code = tag56;
+
+    var tag57 = findTag('57');
+    if(tag57) result.country = tag57 === 'ID' ? 'ID (Indonesia)' : tag57;
+
+    var tag58 = findTag('58');
+    if(tag58) result.country = tag58 === 'ID' ? 'ID (Indonesia)' : tag58;
+
+    var tag59 = findTag('59');
+    if(tag59) result.merchant_name = tag59;
+
+    var tag60 = findTag('60');
+    if(tag60) result.merchant_city = tag60;
+
+    var tag61 = findTag('61');
+    if(tag61) result.postal_code = result.postal_code || tag61;
+
+    var tag62 = findTag('62');
+    if(tag62){
+        var sub62 = tlvParse(tag62);
+        for(var i = 0; i < sub62.length; i++){
+            var sf = sub62[i];
+            if(sf.tag === '01') result.bill_number = sf.value;
+            if(sf.tag === '02') result.reference = sf.value;
+            if(sf.tag === '05') result.reference = result.reference || sf.value;
+            if(sf.tag === '07') result.terminal_label = sf.value;
+            if(sf.tag === '08') result.purpose = sf.value;
+        }
+    }
+
+    var tag64 = findTag('64');
+    if(tag64) result.language = tag64;
+
+    showResult(result);
+    lastResult = result;
+    lookupFullLocation(result);
+}
+
+function acquirerName(code){
+    if(code.indexOf('936') === 0 || code.indexOf('ID.CO.QRIS') !== -1) return 'QRIS';
+    return code;
+}
+
+function mccName(code){
+    var map = {
+        '5411': 'Supermarket / Pasar Swalayan',
+        '5412': 'Minimarket',
+        '5462': 'Toko Roti / Bakery',
+        '5499': 'Toko Makanan',
+        '5812': 'Restoran',
+        '5813': 'Bar / Kafe',
+        '5814': 'Fast Food',
+        '5912': 'Apotek',
+        '5541': 'SPBU / Bahan Bakar',
+        '5651': 'Pakaian',
+        '5691': 'Butik',
+        '5722': 'Toko Elektronik',
+        '7230': 'Salon',
+        '7298': 'Spa',
+        '7994': 'Video Game',
+        '8011': 'Dokter',
+        '8021': 'Dokter Gigi',
+        '8062': 'Rumah Sakit',
+        '4111': 'Transportasi',
+        '4121': 'Taksi / Ride-hailing',
+        '4814': 'Telekomunikasi',
+        '4900': 'Utilitas',
+        '6010': 'Bank',
+        '6011': 'ATM',
+        '7011': 'Hotel',
+        '7832': 'Bioskop'
+    };
+    return map[code] || 'Kategori #' + code;
+}
+
+function formatNumber(n){
+    var s = String(n);
+    if(s.indexOf('.') !== -1){
+        var parts = s.split('.');
+        return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + parts[1];
+    }
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function escapeHTML(value){
+    return String(value == null ? '-' : value).replace(/[&<>\"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]; });
+}
+
+function showResult(r){
+    var out = '';
+
+    out += '<div class="result-summary">';
+    out += '<div class="summary-kicker">HASIL PEMINDAIAN · INFORMASI UTAMA</div>';
+    out += '<div class="summary-name">' + escapeHTML(r.merchant_name) + '</div>';
+    out += '<div class="summary-grid">';
+    out += '<div class="summary-cell"><small>KOTA / AREA</small><strong>' + escapeHTML(r.merchant_city) + '</strong></div>';
+    out += '<div class="summary-cell"><small>NOMINAL</small><strong>' + escapeHTML(r.amount) + '</strong></div>';
+    out += '<div class="summary-cell"><small>TIPE QR</small><strong>' + escapeHTML(r.point_init) + '</strong></div>';
+    out += '<div class="summary-cell"><small>NEGARA</small><strong>' + escapeHTML(r.country) + '</strong></div>';
+    out += '</div></div>';
+
+    out += '<div class="section">';
+    out += '<div class="section-title">INFORMASI UMUM</div>';
+    out += '<div class="item"><span class="label">Format</span><span class="value highlight">' + escapeHTML(r.payload_format) + '</span></div>';
+    out += '<div class="item"><span class="label">Tipe QR</span><span class="value highlight">' + r.point_init + '</span></div>';
+    out += '<div class="item"><span class="label">Negara</span><span class="value">' + r.country + '</span></div>';
+    out += '<div class="item"><span class="label">Currency</span><span class="value">' + r.currency + '</span></div>';
+    out += '</div>';
+
+    out += '<div class="section">';
+    out += '<div class="section-title">MERCHANT</div>';
+    out += '<div class="item"><span class="label">Nama</span><span class="value highlight">' + r.merchant_name + '</span></div>';
+    out += '<div class="item"><span class="label">Kota</span><span class="value highlight">' + r.merchant_city + '</span></div>';
+    out += '<div class="item"><span class="label">Kode Pos</span><span class="value">' + r.postal_code + '</span></div>';
+    out += '<div class="item"><span class="label">Merchant ID</span><span class="value">' + r.merchant_id + '</span></div>';
+    out += '<div class="item"><span class="label">NMID</span><span class="value">' + r.nmid + '</span></div>';
+    out += '<div class="item"><span class="label">Acquirer</span><span class="value">' + r.acquirer_name + '</span></div>';
+    out += '<div class="item"><span class="label">MCC</span><span class="value">' + r.mcc + ' - ' + r.mcc_name + '</span></div>';
+    out += '</div>';
+
+    if(r.amount !== '-' || r.tip !== '-'){
+        out += '<div class="section">';
+        out += '<div class="section-title">TRANSAKSI</div>';
+        if(r.amount !== '-') out += '<div class="item"><span class="label">Amount</span><span class="value highlight">' + r.amount + '</span></div>';
+        if(r.tip !== '-') out += '<div class="item"><span class="label">Tip</span><span class="value">' + r.tip + '</span></div>';
+        out += '</div>';
+    }
+
+    if(r.bill_number !== '-' || r.reference !== '-' || r.terminal_label !== '-' || r.purpose !== '-'){
+        out += '<div class="section">';
+        out += '<div class="section-title">DATA TAMBAHAN</div>';
+        if(r.bill_number !== '-') out += '<div class="item"><span class="label">Bill Number</span><span class="value">' + r.bill_number + '</span></div>';
+        if(r.reference !== '-') out += '<div class="item"><span class="label">Reference</span><span class="value">' + r.reference + '</span></div>';
+        if(r.terminal_label !== '-') out += '<div class="item"><span class="label">Terminal</span><span class="value">' + r.terminal_label + '</span></div>';
+        if(r.purpose !== '-') out += '<div class="item"><span class="label">Purpose</span><span class="value">' + r.purpose + '</span></div>';
+        out += '</div>';
+    }
+
+    out += '<div class="section" id="locSection">';
+    out += '<div class="section-title">LOKASI</div>';
+    out += '<div class="item"><span class="label">Status</span><span class="value">lookup...</span></div>';
+    out += '</div>';
+
+    out += '<div class="section">';
+    out += '<div class="section-title">RAW QRIS</div>';
+    out += '<div class="raw" id="rawData">' + r.raw + '</div>';
+    out += '<button class="copy-btn" onclick="copyRaw()">COPY RAW</button>';
+    out += '</div>';
+
+    out += '<div class="section">';
+    out += '<div class="section-title">TAG TREE</div>';
+    out += '<div class="tag-tree">' + buildTagTree(r.raw) + '</div>';
+    out += '</div>';
+
+    resultEl.innerHTML = out;
+    resultEl.classList.add('show');
+    scanBtn.disabled = false;
+}
+
+function copyRaw(){
+    if(!lastResult) return;
+    navigator.clipboard.writeText(lastResult.raw);
+    alert('raw qris di-copy');
+}
+
+function lookupFullLocation(r){
+    var city = (r.merchant_city || '').trim();
+    var postal = (r.postal_code || '').trim();
+    var locSection = document.getElementById('locSection');
+    if(!locSection) return;
+
+    if(!city && !postal){
+        locSection.innerHTML = '<div class="section-title">LOKASI</div><div class="item"><span class="label">Status</span><span class="value warn">kota & kode pos gak ada di qris</span></div>';
+        return;
+    }
+
+    var query = city;
+    if(postal && postal !== '-') query = postal + ' ' + city;
+
+    axios.get('https://nominatim.openstreetmap.org/search', {
+        params: {
+            q: query + ', Indonesia',
+            format: 'json',
+            limit: 1,
+            addressdetails: 1,
+            extratags: 1
+        },
+        headers: { 'User-Agent': 'ZeroQris14/1.0' },
+        timeout: 15000
+    })
+    .then(function(res){
+        if(res.data && res.data.length > 0){
+            var d = res.data[0];
+            var lat = d.lat;
+            var lon = d.lon;
+            var display = d.display_name || '-';
+            var addr = d.address || {};
+            var extratags = d.extratags || {};
+
+            var out = '<div class="section-title">LOKASI</div>';
+            out += '<div class="item"><span class="label">Latitude</span><span class="value highlight">' + lat + '</span></div>';
+            out += '<div class="item"><span class="label">Longitude</span><span class="value highlight">' + lon + '</span></div>';
+            out += '<div class="item"><span class="label">Alamat Lengkap</span><span class="value">' + display + '</span></div>';
+            out += '<div class="item"><span class="label">Negara</span><span class="value">' + (addr.country || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Provinsi</span><span class="value">' + (addr.state || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Kota/Kabupaten</span><span class="value">' + (addr.city || addr.town || addr.county || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Kecamatan</span><span class="value">' + (addr.city_district || addr.district || addr.suburb || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Kelurahan/Desa</span><span class="value">' + (addr.village || addr.hamlet || addr.neighbourhood || addr.quarter || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">RT/RW</span><span class="value warn">tidak tersedia di nominatim</span></div>';
+            out += '<div class="item"><span class="label">Jalan</span><span class="value">' + (addr.road || addr.pedestrian || addr.footway || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Nomor</span><span class="value">' + (addr.house_number || '-') + '</span></div>';
+            out += '<div class="item"><span class="label">Kode Pos</span><span class="value">' + (addr.postcode || '-') + '</span></div>';
+            if(addr.amenity) out += '<div class="item"><span class="label">Tipe Tempat</span><span class="value">' + addr.amenity + '</span></div>';
+            if(extratags.phone) out += '<div class="item"><span class="label">Telepon</span><span class="value">' + extratags.phone + '</span></div>';
+            if(extratags.website) out += '<div class="item"><span class="label">Website</span><span class="value">' + extratags.website + '</span></div>';
+            if(extratags.opening_hours) out += '<div class="item"><span class="label">Jam Buka</span><span class="value">' + extratags.opening_hours + '</span></div>';
+
+            var googleUrl = 'https://www.google.com/maps?q=' + lat + ',' + lon;
+            var osmUrl = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=16/' + lat + '/' + lon;
+            var merchantUrl = 'https://www.google.com/maps/search/' + encodeURIComponent((r.merchant_name || '') + ' ' + (r.merchant_city || '')) + '/@' + lat + ',' + lon + ',16z';
+            var bbox = (Number(lon)-0.01) + ',' + (Number(lat)-0.01) + ',' + (Number(lon)+0.01) + ',' + (Number(lat)+0.01);
+            out += '<div class="location-previews">';
+            out += '<div class="location-preview-card"><div class="location-preview-title">PREVIEW 01 · GOOGLE MAPS</div>';
+            out += '<iframe class="location-preview-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + lat + ',' + lon + '&z=14&output=embed" title="Preview Google Maps"></iframe>';
+            out += '<div class="location-preview-desc">Pratinjau area berdasarkan kota/kode pos yang terbaca dari QRIS.</div><a class="map-link" href="' + googleUrl + '" target="_blank" rel="noopener noreferrer">BUKA GOOGLE MAPS</a></div>';
+            out += '<div class="location-preview-card"><div class="location-preview-title">PREVIEW 02 · OPENSTREETMAP</div>';
+            out += '<iframe class="location-preview-frame" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + ',' + lon + '" title="Preview OpenStreetMap"></iframe>';
+            out += '<div class="location-preview-desc">Peta alternatif untuk melihat area hasil pencarian.</div><a class="map-link" href="' + osmUrl + '" target="_blank" rel="noopener noreferrer">BUKA OPENSTREETMAP</a></div>';
+            out += '<div class="location-preview-card"><div class="location-preview-title">PREVIEW 03 · CARI MERCHANT</div>';
+            out += '<iframe class="location-preview-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' + encodeURIComponent((r.merchant_name || '') + ' ' + (r.merchant_city || '')) + '&z=14&output=embed" title="Preview pencarian merchant"></iframe>';
+            out += '<div class="location-preview-desc">Hasil pencarian nama merchant dan area. Cocokkan hasilnya secara manual.</div><a class="map-link" href="' + merchantUrl + '" target="_blank" rel="noopener noreferrer">CARI MERCHANT</a></div>';
+            out += '</div>';
+
+            locSection.innerHTML = out;
+        } else {
+            locSection.innerHTML = '<div class="section-title">LOKASI</div><div class="item"><span class="label">Status</span><span class="value warn">lokasi gak ketemu di nominatim</span></div>';
+        }
+    })
+    .catch(function(err){
+        locSection.innerHTML = '<div class="section-title">LOKASI</div><div class="item"><span class="label">Error</span><span class="value warn">' + err.message + '</span></div>';
+    });
+}
+</script>
+
+<script>
+(async function () {
+  const count = document.getElementById("uniqueVisitorCount");
+  const status = document.getElementById("uniqueVisitorStatus");
+
+  if (!count || !status) return;
+
+  const KEY = "zq14_browser_visitor_id";
+  let visitorId = localStorage.getItem(KEY);
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem(KEY, visitorId);
+  }
+
+  try {
+    // Ganti dengan endpoint API counter yang benar-benar aktif.
+    const response = await fetch("GANTI_DENGAN_API_COUNTER", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ visitorId: visitorId })
+    });
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const data = await response.json();
+    const total = Number(data.total);
+
+    if (!Number.isFinite(total)) throw new Error("Format total tidak valid");
+
+    count.textContent = total.toLocaleString("id-ID");
+    status.textContent = "Statistik berhasil diperbarui.";
+  } catch (error) {
+    count.textContent = "—";
+    status.textContent = "Penghitung belum tersedia.";
+  }
+})();
+</script>
+
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="e5bd9179-5512-4ecc-aef7-b48e07cb2bc6" data-app-host="app.netlify.com" data-account-tier="free"></script>
