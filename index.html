@@ -6,7 +6,7 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e5bd9179-5512-4ecc-aef7-b48e07cb2bc6
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZeroQris14</title>
+<title>DarkScanner</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
 body{background:#0a0a0a;color:#0f0;min-height:100vh;padding:20px;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden}
@@ -16,7 +16,7 @@ body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backgr
 
 .header{text-align:center;margin-bottom:25px;position:relative}
 .glitch{font-size:32px;font-weight:bold;color:#0f0;letter-spacing:4px;position:relative;display:inline-block;text-shadow:0 0 10px rgba(0,255,0,0.5)}
-.glitch::before,.glitch::after{content:'ZeroQris14';position:absolute;top:0;left:0;width:100%;height:100%}
+.glitch::before,.glitch::after{content:'DarkScanner';position:absolute;top:0;left:0;width:100%;height:100%}
 .glitch::before{color:#0ff;animation:glitch1 2s infinite;clip-path:polygon(0 0,100% 0,100% 45%,0 45%)}
 .glitch::after{color:#f0f;animation:glitch2 2s infinite;clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%)}
 @keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(-2px,-2px)}60%{transform:translate(2px,2px)}80%{transform:translate(2px,-2px)}}
@@ -307,9 +307,141 @@ body::after{background:radial-gradient(ellipse at 18% 20%,rgba(190,0,0,.13),tran
   margin-top: 7px;
 }
 
+
+
+/* DARKSCANNER — HORROR RED x GREEN THEME */
+/* Original dark interface retained; warning uses red, scanner uses red/green. */
+
+/* Dramatic fake installation-style intro loader */
+#dsLoader{position:fixed;inset:0;z-index:20000;background:radial-gradient(ellipse at center,#160608 0%,#050706 72%);color:#eaffef;display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .55s ease,visibility .55s ease;overflow:hidden}
+#dsLoader:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,20,35,.07) 0 1px,transparent 1px 4px)}
+#dsLoader.ds-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.ds-loader-inner{width:min(440px,100%);position:relative;text-align:center;padding:28px 22px;background:linear-gradient(145deg,rgba(35,5,10,.96),rgba(2,18,9,.97));border:1px solid #a91d2b;box-shadow:0 0 35px rgba(255,0,35,.16),0 0 32px rgba(0,255,90,.08),inset 0 0 30px rgba(255,0,30,.05)}
+.ds-loader-mark{width:74px;height:74px;margin:0 auto 20px;display:grid;place-items:center;border:2px solid #ff3549;color:#ff4355;background:#100609;box-shadow:0 0 22px rgba(255,30,50,.28),inset 0 0 18px rgba(0,255,90,.08);font:bold 27px 'Courier New',monospace;animation:dsPulse 1s ease-in-out infinite alternate}
+.ds-loader-title{font:bold clamp(28px,8vw,42px)/1 'Courier New',monospace;letter-spacing:2px;color:#f5fff7;text-shadow:0 0 12px rgba(255,30,50,.5)}
+.ds-loader-sub{font:bold 9px 'Courier New',monospace;letter-spacing:2.5px;color:#ff6876;margin-top:11px}
+.ds-loader-label{margin-top:30px;text-align:left;font:bold 11px 'Courier New',monospace;color:#9affb7;letter-spacing:1px}
+.ds-loader-track{height:16px;background:#080b09;border:1px solid #b42a38;margin-top:10px;overflow:hidden;box-shadow:0 0 12px rgba(255,0,35,.12)}
+.ds-loader-bar{height:100%;width:1%;background:linear-gradient(90deg,#a20f20,#ff3048 48%,#10c85b);box-shadow:0 0 14px rgba(255,35,60,.45);transition:width .09s linear}
+.ds-loader-percent{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:bold 22px 'Courier New',monospace;color:#fff}
+.ds-loader-percent small{font-size:9px;color:#72ed9a;letter-spacing:1px}
+.ds-loader-foot{min-height:28px;margin-top:15px;text-align:left;font:10px/1.5 'Courier New',monospace;color:#b7c9bc}
+.ds-loader-foot:before{content:'> ';color:#ff4355}
+@keyframes dsPulse{to{transform:scale(1.06);box-shadow:0 0 28px rgba(255,30,50,.45),inset 0 0 20px rgba(0,255,90,.15)}}
+@media(prefers-reduced-motion:reduce){#dsLoader,.ds-loader-mark,.ds-loader-bar{animation:none!important;transition:none!important}}
+
+
+/* DARKSCANNER // RECOMMENDED THEME: OBSIDIAN + TOXIC LIME + BLOOD RED */
+:root{color-scheme:dark}
+body{background:#07090a;color:#d7fbe3}
+body::before{background:repeating-linear-gradient(0deg,rgba(255,35,55,.025) 0 1px,transparent 1px 4px)}
+body::after{background:radial-gradient(ellipse at 50% 0%,rgba(153,0,24,.13),transparent 52%),radial-gradient(ellipse at 50% 100%,rgba(0,255,105,.07),transparent 55%)}
+.glitch{color:#b8ff45;text-shadow:0 0 14px rgba(184,255,69,.35)}
+.glitch::before{color:#ff334f}.glitch::after{color:#64ff9b}
+.subtitle{color:#ff6375}.subtitle::before,.subtitle::after{color:#b8ff45}
+.scanline{background:linear-gradient(90deg,transparent,#ff304b 35%,#b8ff45 65%,transparent);opacity:.55}
+.card,.result{background:linear-gradient(145deg,#111719,#090d0e 72%,#10150e);border-color:#426b3a;box-shadow:0 12px 34px rgba(0,0,0,.38),0 0 18px rgba(126,255,58,.055)}
+.card::before{background:linear-gradient(90deg,transparent,#b8ff45,transparent)}
+.upload-area{border-color:#8ab83d;background:linear-gradient(145deg,rgba(22,35,20,.72),rgba(13,17,18,.8))}
+.upload-area:hover{border-color:#ff4058;background:rgba(50,12,20,.42);box-shadow:0 0 22px rgba(255,45,70,.15)}
+.upload-icon,.upload-area p,.scan-text{color:#c4ff62}
+.btn{background:linear-gradient(110deg,#b8ff45,#6edb3d);color:#10150b;box-shadow:0 5px 0 #426b24}
+.btn:hover{background:linear-gradient(110deg,#ff4058,#c71938);color:#fff;box-shadow:0 5px 0 #681526}
+.scan-box{border-color:#ff4058;background:rgba(30,8,12,.4)}
+.scan-box::before,.corner{border-color:#b8ff45;background-color:transparent}.scan-box::before{background:#b8ff45;box-shadow:0 0 18px #b8ff45}
+.progress-bar{border-color:#5e8532;background:#101510}.progress-fill{background:linear-gradient(90deg,#a9142b,#ff4058 48%,#b8ff45);box-shadow:0 0 10px rgba(184,255,69,.35)}
+.section-title{color:#ff6375}.section-title::before{color:#b8ff45}.value{color:#c4ff62}.value.highlight{color:#ff6375}.footer .brand{color:#b8ff45}
+#dsLoader{background:radial-gradient(ellipse at 50% 42%,#172018 0%,#090d0e 42%,#050607 78%);color:#eaffef}
+#dsLoader:before{background:repeating-linear-gradient(0deg,rgba(184,255,69,.045) 0 1px,transparent 1px 5px)}
+.ds-loader-inner{width:min(490px,100%);padding:30px 25px 24px;background:linear-gradient(145deg,rgba(17,25,22,.98),rgba(8,10,12,.98));border:1px solid rgba(184,255,69,.5);box-shadow:0 25px 80px rgba(0,0,0,.65),0 0 45px rgba(184,255,69,.08),inset 0 0 35px rgba(255,40,65,.035);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.ds-loader-inner:before{content:"SYSTEM BOOT SEQUENCE // DS-01";display:block;text-align:left;color:#ff5368;font:bold 9px 'Courier New';letter-spacing:2px;margin-bottom:24px}
+.ds-loader-visual{width:108px;height:108px;margin:0 auto 19px;position:relative;display:grid;place-items:center}
+.ds-loader-ring{position:absolute;inset:0;border:2px solid transparent;border-top-color:#b8ff45;border-right-color:#b8ff45;border-radius:50%;animation:dsSpin 1.25s linear infinite;filter:drop-shadow(0 0 5px rgba(184,255,69,.45))}
+.ds-loader-ring.r2{inset:10px;border-top-color:#ff4058;border-right-color:transparent;border-bottom-color:#ff4058;animation:dsSpinReverse 1.8s linear infinite}
+.ds-loader-ring.r3{inset:21px;border:1px dashed rgba(184,255,69,.55);animation:dsSpin 5s linear infinite}
+.ds-loader-mark{width:55px;height:55px;margin:0;border:1px solid #b8ff45;color:#d4ff8a;background:#10170f;box-shadow:0 0 24px rgba(184,255,69,.2),inset 0 0 18px rgba(184,255,69,.08);font:bold 22px 'Courier New';animation:dsCore 1.4s ease-in-out infinite alternate}
+@keyframes dsSpin{to{transform:rotate(360deg)}}@keyframes dsSpinReverse{to{transform:rotate(-360deg)}}
+@keyframes dsCore{to{transform:scale(1.08);box-shadow:0 0 30px rgba(255,64,88,.38),inset 0 0 18px rgba(184,255,69,.16)}}
+.ds-loader-title{font:bold clamp(27px,7vw,39px)/1 'Courier New';letter-spacing:2px;color:#efffe9;text-shadow:0 0 18px rgba(184,255,69,.2)}
+.ds-loader-title span{color:#b8ff45}.ds-loader-sub{font:bold 9px 'Courier New';letter-spacing:2.4px;color:#ff6174;margin-top:12px}
+.ds-loader-label{margin-top:27px;color:#d2ff8a;font-size:10px;letter-spacing:1.8px;display:flex;justify-content:space-between;gap:8px}
+.ds-loader-track{height:13px;background:#070a08;border:1px solid #536d35;margin-top:11px;overflow:hidden;position:relative}
+.ds-loader-bar{background:linear-gradient(90deg,#791126 0%,#ff4058 38%,#a6ef37 100%);box-shadow:0 0 18px rgba(184,255,69,.32);position:relative}
+.ds-loader-bar:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.65),transparent);animation:dsShine .8s linear infinite}
+@keyframes dsShine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+.ds-loader-percent{font-size:27px;color:#c8ff73;margin-top:12px}.ds-loader-percent small{color:#ff7180;font-size:9px}
+.ds-loader-foot{min-height:35px;margin-top:13px;padding:9px 10px;background:rgba(0,0,0,.38);border-left:2px solid #ff4058;color:#aebdb1;font-size:10px}
+.ds-loader-foot:before{content:'[BOOT] ';color:#b8ff45}
+.ds-loader-ticks{display:flex;gap:4px;margin-top:12px}.ds-loader-ticks i{height:3px;flex:1;background:#293329}.ds-loader-ticks i.active{background:#b8ff45;box-shadow:0 0 7px #b8ff45}
+@media(max-width:420px){.ds-loader-inner{padding:25px 17px 19px}.ds-loader-visual{width:92px;height:92px}}
+@media(prefers-reduced-motion:reduce){.ds-loader-ring,.ds-loader-mark,.ds-loader-bar:after{animation:none!important}}
+
 </style>
+
+<style id="darkscanner-warning-upload-refresh">
+/* Warning gate: crimson hazard panel */
+.warning-overlay{background:radial-gradient(ellipse at center,rgba(75,0,12,.48),rgba(2,4,4,.97) 72%);backdrop-filter:blur(18px)}
+.warning-modal{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#21070c 0%,#10090c 48%,#080d0a 100%);border:1px solid #ff304d;border-radius:5px;box-shadow:0 0 0 1px rgba(255,48,77,.2),0 24px 90px rgba(0,0,0,.8),0 0 45px rgba(255,25,55,.2)}
+.warning-modal:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(255,45,65,.045) 0 2px,transparent 2px 13px);mask-image:linear-gradient(90deg,#000,transparent 80%)}
+.warning-modal:after{content:"DANGER // READ CAREFULLY";display:block;margin-top:15px;padding-top:10px;border-top:1px solid rgba(255,65,85,.25);color:#ff5368;font: bold 9px 'Courier New',monospace;letter-spacing:2px;text-align:center}
+.warning-symbol{border-radius:3px;background:#3a0811;border:1px solid #ff304d;color:#fff;box-shadow:0 0 22px rgba(255,30,60,.22);animation:dsWarningPulse 1.8s ease-in-out infinite}
+.warning-title{color:#fff;text-shadow:0 0 15px rgba(255,30,60,.3)}
+.warning-sub{color:#ff6679}
+.warning-block{border-radius:3px;background:rgba(5,8,7,.72);border:1px solid rgba(255,65,85,.24);border-left:3px solid #ff304d}
+.warning-note{border-radius:3px;background:rgba(105,255,65,.055);border-color:rgba(180,255,65,.2);color:#c7e9c8}
+.warning-accept{background:linear-gradient(100deg,#a90e2a,#ef2948);border:1px solid #ff6175;border-radius:3px;box-shadow:0 4px 0 #570817,0 0 18px rgba(255,35,65,.18)}
+.warning-accept:hover{background:linear-gradient(100deg,#d51b3c,#ff405b)}
+.warning-decline{border-radius:3px}
+@keyframes dsWarningPulse{50%{box-shadow:0 0 30px rgba(255,30,60,.42);transform:translateY(-1px)}}
+/* QRIS upload: toxic-lime terminal dropzone with crimson scan accents */
+.card:has(#uploadArea){background:linear-gradient(145deg,#101711,#080b0a 75%);border:1px solid rgba(184,255,69,.38);box-shadow:0 16px 42px rgba(0,0,0,.48),inset 0 0 28px rgba(184,255,69,.025)}
+#uploadArea{min-height:205px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden;border:1px dashed #a6ef37;border-radius:4px;background:linear-gradient(145deg,rgba(22,40,19,.9),rgba(8,14,12,.96));box-shadow:inset 0 0 35px rgba(166,239,55,.045);transition:border-color .25s,background .25s,box-shadow .25s}
+#uploadArea:before{content:"";position:absolute;inset:-70% -30%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(184,255,69,.09) 50%,transparent 58%);transform:translateX(-55%);animation:dsUploadSweep 4s ease-in-out infinite}
+#uploadArea:after{content:"SECURE INPUT // QRIS IMAGE";position:absolute;top:11px;left:13px;color:#ff5368;font: bold 8px 'Courier New',monospace;letter-spacing:1.5px}
+#uploadArea:hover{border-color:#ff4058;background:linear-gradient(145deg,rgba(45,12,19,.9),rgba(9,17,12,.96));box-shadow:inset 0 0 30px rgba(255,45,70,.07),0 0 22px rgba(255,45,70,.12)}
+#uploadArea .upload-icon{z-index:1;width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(184,255,69,.65);border-radius:50%;background:rgba(8,16,10,.88);color:#c4ff62;font-size:43px;line-height:1;box-shadow:0 0 22px rgba(184,255,69,.12);animation:dsUploadFloat 2.4s ease-in-out infinite}
+#uploadArea p{z-index:1;color:#eaffdf;font:bold 13px 'Courier New',monospace;letter-spacing:1.5px}
+#uploadArea .upload-hint{color:#ff7181;font-size:9px;letter-spacing:1px}
+#uploadArea .preview{z-index:2;max-width:100%;max-height:220px;object-fit:contain}
+@keyframes dsUploadSweep{0%,15%{transform:translateX(-65%)}70%,100%{transform:translateX(65%)}}
+@keyframes dsUploadFloat{50%{transform:translateY(-5px);box-shadow:0 0 30px rgba(184,255,69,.24)}}
+@media(prefers-reduced-motion:reduce){.warning-symbol,#uploadArea:before,#uploadArea .upload-icon{animation:none!important}}
+</style>
+
 </head>
 <body>
+<div id="dsLoader" aria-label="Memuat DarkScanner">
+  <div class="ds-loader-inner">
+    <div class="ds-loader-visual"><div class="ds-loader-ring"></div><div class="ds-loader-ring r2"></div><div class="ds-loader-ring r3"></div><div class="ds-loader-mark">DS</div></div>
+    <div class="ds-loader-title">DARK<span>SCANNER</span></div>
+    <div class="ds-loader-sub">QRIS INTELLIGENCE // SYSTEM INITIALIZATION</div>
+    <div class="ds-loader-label"><span>INSTALLING COMPONENTS</span><span id="dsLoaderPhase">PHASE 01/08</span></div>
+    <div class="ds-loader-track"><div class="ds-loader-bar" id="dsLoaderBar"></div></div>
+    <div class="ds-loader-percent"><span id="dsLoaderPercent">1%</span><small id="dsLoaderEta">BOOTING...</small></div>
+    <div class="ds-loader-foot" id="dsLoaderStatus">Preparing installation files...</div>
+    <div class="ds-loader-ticks" id="dsLoaderTicks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var loader=document.getElementById('dsLoader'),bar=document.getElementById('dsLoaderBar'),percent=document.getElementById('dsLoaderPercent'),status=document.getElementById('dsLoaderStatus'),phase=document.getElementById('dsLoaderPhase'),eta=document.getElementById('dsLoaderEta'),ticks=document.querySelectorAll('#dsLoaderTicks i');
+  if(!loader||!bar||!percent||!status)return;
+  var value=1;
+  var phases=[
+    [1,'Preparing boot environment'],[13,'Checking core system files'],[25,'Installing scanner interface'],[38,'Loading QRIS analysis engine'],[50,'Building secure data layer'],[63,'Initializing visual modules'],[75,'Verifying system integrity'],[88,'Optimizing scanner performance'],[100,'All components installed — launching']
+  ];
+  function render(){
+    var p=0;for(var i=0;i<phases.length;i++){if(value>=phases[i][0])p=i;}
+    bar.style.width=value+'%';percent.textContent=value+'%';phase.textContent='PHASE '+String(Math.min(p+1,8)).padStart(2,'0')+'/08';
+    status.textContent=phases[p][1]+'... ['+String(value).padStart(3,'0')+'/100]';
+    eta.textContent=value===100?'READY':'INSTALLING';
+    ticks.forEach(function(t,i){t.classList.toggle('active',i<Math.ceil(value/12.5));});
+  }
+  render();
+  var timer=setInterval(function(){value=Math.min(100,value+1);render();if(value>=100){clearInterval(timer);setTimeout(function(){loader.classList.add('ds-hidden');setTimeout(function(){loader.remove();},650);},650);}},48);
+})();
+</script>
+
 
 <div class="warning-overlay" id="warningOverlay" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
   <div class="warning-modal">
@@ -347,7 +479,7 @@ body::after{background:radial-gradient(ellipse at 18% 20%,rgba(190,0,0,.13),tran
 <div class="container">
 
 <div class="header">
-<div class="glitch">ZeroQris14</div>
+<div class="glitch">DarkScanner</div>
 <div class="subtitle">QRIS SCANNER - LOCATION TRACKER</div>
 
 <div class="visitor-counter">
@@ -390,7 +522,7 @@ body::after{background:radial-gradient(ellipse at 18% 20%,rgba(190,0,0,.13),tran
 <div class="result" id="result"></div>
 
 <div class="footer">
-<span class="brand">ZeroQris14</span> &copy; 2026 - all data processed locally
+<span class="brand">DarkScanner</span> &copy; 2026 - all data processed locally
 </div>
 
 </div>
@@ -1016,3 +1148,33 @@ if (countElement && statusElement && acceptButton) {
 
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="e5bd9179-5512-4ecc-aef7-b48e07cb2bc6" data-app-host="app.netlify.com" data-account-tier="free"></script>
+
+<style id="darkscanner-warning-scroll-fix">
+/* Keep the full warning readable and scrollable on short/mobile screens. */
+.warning-overlay{
+  align-items:flex-start !important;
+  justify-content:center !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+}
+.warning-modal{
+  box-sizing:border-box;
+  width:min(720px,100%);
+  max-height:calc(100vh - 24px) !important;
+  max-height:calc(100dvh - 24px) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  margin:auto 0;
+  scrollbar-width:thin;
+  scrollbar-color:#ff4058 #17090c;
+}
+.warning-modal::-webkit-scrollbar{width:6px}
+.warning-modal::-webkit-scrollbar-track{background:#17090c}
+.warning-modal::-webkit-scrollbar-thumb{background:#b51d36;border-radius:8px}
+</style>
